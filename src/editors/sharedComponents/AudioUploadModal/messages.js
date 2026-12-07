@@ -8,7 +8,7 @@ const messages = defineMessages({
   },
   uploadButtonLabel: {
     id: 'authoring.texteditor.selectaudiomodal.upload.label',
-    defaultMessage: 'Upload new audio (10 MB max)',
+    defaultMessage: 'Upload new audio (50 MB max)',
     description: 'Label for the audio upload button',
   },
   titleLabel: {
@@ -38,7 +38,7 @@ const messages = defineMessages({
   },
   fileSizeError: {
     id: 'authoring.texteditor.selectaudiomodal.error.fileSizeError',
-    defaultMessage: 'Audio files must be 10 MB or less.',
+    defaultMessage: 'Audio files must be 50 MB or less.',
     description: 'Message presented when an audio file is too large',
   },
   selectImageError: {
