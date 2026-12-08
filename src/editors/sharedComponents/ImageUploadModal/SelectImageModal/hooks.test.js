@@ -245,6 +245,41 @@ describe('SelectImageModal hooks', () => {
       hook = hooks.checkValidFileSize({ selectedFile: selectedFileSuccess, clearSelection, onSizeFail });
       expect(hook).toEqual(true);
     });
+    describe('audio vs image size limits', () => {
+      const twentyMB = { value: testValue, size: 20000000 };
+      beforeEach(() => {
+        clearSelection.mockClear();
+        onSizeFail.mockClear();
+      });
+      it('accepts a ~20 MB audio file', () => {
+        hook = hooks.checkValidFileSize({
+          selectedFile: twentyMB, clearSelection, onSizeFail, assetType: 'audio',
+        });
+        expect(hook).toEqual(true);
+        expect(onSizeFail).not.toHaveBeenCalled();
+      });
+      it('accepts an audio file of exactly 50 MB', () => {
+        hook = hooks.checkValidFileSize({
+          selectedFile: { value: testValue, size: 50000000 }, clearSelection, onSizeFail, assetType: 'audio',
+        });
+        expect(hook).toEqual(true);
+      });
+      it('rejects an audio file over 50 MB', () => {
+        hook = hooks.checkValidFileSize({
+          selectedFile: { value: testValue, size: 50000001 }, clearSelection, onSizeFail, assetType: 'audio',
+        });
+        expect(hook).toEqual(false);
+        expect(clearSelection).toHaveBeenCalled();
+        expect(onSizeFail).toHaveBeenCalled();
+      });
+      it('still rejects a ~20 MB image (image limit stays 10 MB)', () => {
+        hook = hooks.checkValidFileSize({
+          selectedFile: twentyMB, clearSelection, onSizeFail,
+        });
+        expect(hook).toEqual(false);
+        expect(onSizeFail).toHaveBeenCalled();
+      });
+    });
   });
   describe('fileInputHooks', () => {
     const setSelection = jest.fn();
@@ -288,6 +323,17 @@ describe('SelectImageModal hooks', () => {
           assetType: undefined,
           searchString: undefined,
         }));
+      });
+      it('passes assetType to checkValidFileSize', () => {
+        hook = hooks.fileInputHooks({
+          setSelection, clearSelection, imgList, assetType: 'audio',
+        });
+        spies.checkValidFileSize = jest.spyOn(hooks, hookKeys.checkValidFileSize)
+          .mockReturnValueOnce(false);
+        hook.addFile(eventSuccess);
+        expect(spies.checkValidFileSize).toHaveBeenCalledWith(
+          expect.objectContaining({ assetType: 'audio' }),
+        );
       });
     });
   });
