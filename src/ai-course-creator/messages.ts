@@ -172,16 +172,6 @@ const messages = defineMessages({
     description: 'Label for phase 4 (Course Generation) in the phase indicator',
   },
   // --- Per-section editor ("Edit with SherabAI") ---
-  sectionBannerTitle: {
-    id: 'course-authoring.ai-course-creator.section.banner.title',
-    defaultMessage: 'Optimize your course with AI',
-    description: 'Title of the banner above the section list that opens the section editor',
-  },
-  sectionBannerSubtitle: {
-    id: 'course-authoring.ai-course-creator.section.banner.subtitle',
-    defaultMessage: 'Generate objectives, simplify content, or get custom help for your sections.',
-    description: 'Subtitle of the section-editor banner',
-  },
   sectionEditButton: {
     id: 'course-authoring.ai-course-creator.section.edit.button',
     defaultMessage: 'Edit with SherabAI',

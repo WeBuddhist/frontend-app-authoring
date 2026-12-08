@@ -1,22 +1,15 @@
 import type { ReactElement } from 'react';
-import { getConfig } from '@edx/frontend-platform';
 import { useIntl } from '@edx/frontend-platform/i18n';
-import { PLUGIN_OPERATIONS, PluginSlot } from '@openedx/frontend-plugin-framework';
+import { PluginSlot } from '@openedx/frontend-plugin-framework';
 import { Dropdown, Icon } from '@openedx/paragon';
 import { AutoAwesome as SparkleIcon } from '@openedx/paragon/icons';
 
 import aiMessages from '@src/ai-course-creator/messages';
+import hasInsertedPlugins from '../hasInsertedPlugins';
 import CreateToolMenuItem from './CreateToolMenuItem';
 import messages from './messages';
 
 export const CREATE_TOOLS_SLOT_ID = 'org.openedx.frontend.authoring.course_outline_create_tools.v1';
-
-/** True when the env config inserts at least one tool into this slot. */
-const hasConfiguredTools = (): boolean => Boolean(
-  getConfig().pluginSlots?.[CREATE_TOOLS_SLOT_ID]?.plugins?.some(
-    (plugin: { op: string }) => plugin.op === PLUGIN_OPERATIONS.Insert,
-  ),
-);
 
 interface CourseOutlineCreateToolsSlotProps {
   courseId: string;
@@ -39,7 +32,7 @@ const CourseOutlineCreateToolsSlot = ({
   const intl = useIntl();
 
   // Nothing to choose from: no AI assistant and no plugged-in tools.
-  if (!isAiEnabled && !hasConfiguredTools()) {
+  if (!isAiEnabled && !hasInsertedPlugins(CREATE_TOOLS_SLOT_ID)) {
     return children;
   }
 
