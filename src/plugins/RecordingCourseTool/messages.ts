@@ -11,6 +11,16 @@ const messages = defineMessages({
     defaultMessage: 'Upload a teaching recording and turn it into sections, lessons, text and audio.',
     description: 'Helper text under the "From a teaching recording" item in the "Create with a tool" menu',
   },
+  addTitle: {
+    id: 'course-authoring.plugins.recording-course-tool.add.title',
+    defaultMessage: 'Add a teaching recording',
+    description: 'Item in the "Use a tool" menu above a course outline with sections: opens the recording tool to add another recording',
+  },
+  addDescription: {
+    id: 'course-authoring.plugins.recording-course-tool.add.description',
+    defaultMessage: 'Turn another recording into new sections at the end of this course.',
+    description: 'Helper text under the "Add a teaching recording" item in the "Use a tool" menu',
+  },
   newBadge: {
     id: 'course-authoring.plugins.recording-course-tool.new-badge',
     defaultMessage: 'New',

@@ -118,9 +118,11 @@ export const checkValidFileSize = ({
   selectedFile,
   clearSelection,
   onSizeFail,
+  assetType,
 }) => {
-  // Check if the file size is greater than 10 MB, upload size limit
-  if (selectedFile.size > 10000000) {
+  // Upload size limit: 50 MB for audio, 10 MB for images
+  const maxFileSize = assetType === 'audio' ? 50000000 : 10000000;
+  if (selectedFile.size > maxFileSize) {
     clearSelection();
     onSizeFail();
     return false;
@@ -141,6 +143,7 @@ export const fileInputHooks = ({
     if (selectedFile && module.checkValidFileSize({
       selectedFile,
       clearSelection,
+      assetType,
       onSizeFail: () => {
         imgList.inputError.set();
       },

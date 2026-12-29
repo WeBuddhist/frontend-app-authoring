@@ -34,3 +34,4 @@ const RecordingCourseTool = ({ courseId }: RecordingCourseToolProps) => {
 };
 
 export default RecordingCourseTool;
+export { default as AddRecordingTool } from './AddRecordingTool';

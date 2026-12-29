@@ -1,8 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import {
-  Button,
-  Card,
   Container,
   Layout,
   Row,
@@ -11,7 +9,7 @@ import {
   StandardModal,
 } from '@openedx/paragon';
 import { Helmet } from 'react-helmet';
-import { CheckCircle as CheckCircleIcon, AutoAwesome as SparkleIcon } from '@openedx/paragon/icons';
+import { CheckCircle as CheckCircleIcon } from '@openedx/paragon/icons';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   arrayMove,
@@ -34,6 +32,7 @@ import AlertMessage from '@src/generic/alert-message';
 import getPageHeadTitle from '@src/generic/utils';
 import CourseOutlineHeaderActionsSlot from '@src/plugin-slots/CourseOutlineHeaderActionsSlot';
 import CourseOutlineCreateToolsSlot from '@src/plugin-slots/CourseOutlineCreateToolsSlot';
+import CourseOutlineToolsSlot from '@src/plugin-slots/CourseOutlineToolsSlot';
 import { ContainerType } from '@src/generic/key-utils';
 import { ComponentPicker, SelectedComponent } from '@src/library-authoring';
 import { ContentType } from '@src/library-authoring/routes';
@@ -403,27 +402,12 @@ const CourseOutline = ({ courseId }: CourseOutlineProps) => {
                       <div className="pt-4">
                         {sections.length ? (
                           <>
-                            {isAiEnabled && courseActions.childAddable && (
-                              <Card className="mb-3" style={{ background: 'rgba(106, 75, 255, 0.06)' }}>
-                                <Card.Section className="d-flex align-items-center justify-content-between">
-                                  <div className="mr-3">
-                                    <div className="font-weight-bold">
-                                      {intl.formatMessage(aiMessages.sectionBannerTitle)}
-                                    </div>
-                                    <div className="small text-gray-600">
-                                      {intl.formatMessage(aiMessages.sectionBannerSubtitle)}
-                                    </div>
-                                  </div>
-                                  <Button
-                                    variant="primary"
-                                    iconBefore={SparkleIcon}
-                                    onClick={() => setIsSectionEditorOpen(true)}
-                                    style={{ flexShrink: 0 }}
-                                  >
-                                    {intl.formatMessage(aiMessages.sectionEditButton)}
-                                  </Button>
-                                </Card.Section>
-                              </Card>
+                            {courseActions.childAddable && (
+                              <CourseOutlineToolsSlot
+                                courseId={courseId}
+                                isAiEnabled={isAiEnabled}
+                                onOpenSectionEditor={() => setIsSectionEditorOpen(true)}
+                              />
                             )}
                             <DraggableList
                               items={sections}
